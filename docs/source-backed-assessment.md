@@ -39,7 +39,7 @@ The recommendation cites the source records marked below.
 - [openai-bbva-2025: BBVA: employee-assistant rollout](https://openai.com/index/bbva-2025/) — source-backed; cited by recommendation.
   Attribution: OpenAI vendor story reporting BBVA experience; not independently audited.
   Published: 2025-11-06; accessed: 2026-11-29.
-  - Approximately 3 employee hours saved weekly, as reported by the story.
+  - Reported time savings: about 3 hours per employee each week.
   - Reported weekly active usage: 83%.
   - Selected workflow tests reportedly showed up to 80%+ efficiency improvement; not a bank-wide estimate.
 
