@@ -19,3 +19,4 @@ jobs:
       - run: uv run ruff format --check backend data examples tests
       - run: uv run pytest -q
       - run: uv run python -m examples.worked_assessment --check
+      - run: uv run python -m examples.source_backed_assessment --check

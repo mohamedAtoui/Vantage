@@ -5,8 +5,9 @@ intake, feasibility judgments, case retrieval, three-year financial calculations
 and a source-linked assessment report.
 
 **Status:** local prototype. There is no frontend or hosted demo in this repository.
-The bundled case studies are unverified seed data; their numerical claims do not
-contribute to benchmark metrics.
+The data includes 50 unverified demo records and two separately attributed
+[source-backed customer stories](docs/sources.md). Missing financial metrics stay
+unknown; vendor-reported adoption and time savings do not establish ROI.
 
 ## Try the offline example
 
@@ -15,12 +16,15 @@ Requires Python 3.11–3.13 and [uv](https://docs.astral.sh/uv/).
 ```bash
 uv sync --extra dev --locked
 uv run python -m examples.worked_assessment
+uv run python -m examples.source_backed_assessment --check
 uv run pytest -q
 ```
 
 Read the [complete hypothetical assessment](docs/worked-assessment.md). It shows
 the inputs, assumptions, conditional recommendation and calculated results.
-No API key, embedding download or paid call is needed for this example or the tests.
+The [source-linked proposal](docs/source-backed-assessment.md) shows recommendations
+with attributed case links and no invented financial figures. Both examples and
+the tests run without API keys, embedding downloads, or paid calls.
 
 ## How it works
 
@@ -65,7 +69,7 @@ this repository's checked-in results.
 | --- | --- |
 | `backend/agents/` | Typed workflow state, nodes and routing |
 | `backend/services/` | Decimal calculations, retrieval and setup checks |
-| `data/` | Labelled seed records and explicit seeding command |
+| `data/` | Separate demo/source-backed records and explicit seeding command |
 | `examples/` | Reproducible offline assessment |
 | `tests/` | Financial, source-provenance, workflow and API checks |
 | `docs/` | Worked assessment and methodology |
