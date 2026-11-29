@@ -15,18 +15,17 @@ from pydantic import BaseModel, Field
 
 from backend.agents.graph import create_vantage_app, run_assessment
 from backend.agents.state import (
-    AssessmentRequest,
+    BenchmarkResult,
     FeasibilityScore,
     ROIProjection,
-    BenchmarkResult,
     StrategicRecommendation,
 )
 from backend.config import get_settings
+from backend.services.readiness import readiness_issues
 
 # Configure logging
 logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
 
@@ -66,7 +65,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # Configure for production
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -79,22 +78,23 @@ app.add_middleware(
 
 class AssessmentInput(BaseModel):
     """Input for starting a new assessment."""
+
     user_input: str = Field(
         ...,
         description="Description of the AI opportunity to assess",
         min_length=50,
         examples=[
-            "We're a mid-size retail company looking to implement AI-powered demand forecasting. Currently we use Excel spreadsheets and manual analysis, which takes our team 2 days per week. We have 3 years of sales data and want to reduce inventory costs while improving stock availability."
-        ]
+            "Retail demand forecasting: we have three years of sales records and use spreadsheets."
+        ],
     )
     session_id: Optional[str] = Field(
-        default=None,
-        description="Optional session ID. If not provided, one will be generated."
+        default=None, description="Optional session ID. If not provided, one will be generated."
     )
 
 
 class AssessmentResponse(BaseModel):
     """Response from assessment endpoint."""
+
     session_id: str
     status: str
     current_phase: str
@@ -108,9 +108,12 @@ class AssessmentResponse(BaseModel):
 
 class HealthResponse(BaseModel):
     """Health check response."""
+
     status: str
     environment: str
     workflow_ready: bool
+    assessment_ready: bool
+    setup_issues: list[str]
 
 
 # =============================================================================
@@ -132,34 +135,24 @@ async def root():
 @app.get("/health", response_model=HealthResponse)
 async def health_check():
     """Health check endpoint."""
+    issues = readiness_issues()
     return HealthResponse(
         status="healthy",
         environment=settings.environment,
         workflow_ready=vantage_app is not None,
+        assessment_ready=vantage_app is not None and not issues,
+        setup_issues=issues if vantage_app is not None else ["Workflow not initialized"],
     )
 
 
 @app.post("/assess", response_model=AssessmentResponse)
 async def run_full_assessment(input_data: AssessmentInput):
-    """
-    Run a complete AI investment assessment.
-
-    This endpoint triggers the full multi-agent workflow:
-    1. Intake Analyst - Gathers structured context
-    2. Technical Analyst - Evaluates feasibility
-    3. Report Generator - Creates executive summary
-
-    Future phases will add:
-    - Benchmark Researcher (RAG-powered)
-    - Financial Modeler
-    - Strategist
-    - Human-in-the-loop review
-    """
+    """Run the configured paid workflow; local setup must be ready first."""
+    issues = readiness_issues()
     if vantage_app is None:
-        raise HTTPException(
-            status_code=503,
-            detail="Workflow not initialized. Please try again."
-        )
+        issues.append("Workflow not initialized")
+    if issues:
+        raise HTTPException(status_code=503, detail={"setup_issues": issues})
 
     # Generate or use provided session ID
     session_id = input_data.session_id or str(uuid.uuid4())
@@ -190,10 +183,7 @@ async def run_full_assessment(input_data: AssessmentInput):
 
     except Exception as e:
         logger.error(f"Assessment {session_id} failed: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Assessment failed: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail="Assessment failed; see server logs")
 
 
 @app.get("/assess/{session_id}", response_model=AssessmentResponse)
@@ -204,20 +194,14 @@ async def get_assessment_status(session_id: str):
     Retrieves the current state from the checkpointer.
     """
     if vantage_app is None:
-        raise HTTPException(
-            status_code=503,
-            detail="Workflow not initialized."
-        )
+        raise HTTPException(status_code=503, detail="Workflow not initialized.")
 
     try:
         config = {"configurable": {"thread_id": session_id}}
         state = vantage_app.get_state(config)
 
-        if state.values is None:
-            raise HTTPException(
-                status_code=404,
-                detail=f"Assessment {session_id} not found"
-            )
+        if not state.values:
+            raise HTTPException(status_code=404, detail=f"Assessment {session_id} not found")
 
         values = state.values
 
@@ -237,10 +221,7 @@ async def get_assessment_status(session_id: str):
         raise
     except Exception as e:
         logger.error(f"Failed to get assessment {session_id}: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Failed to retrieve assessment: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Failed to retrieve assessment: {str(e)}")
 
 
 # =============================================================================
@@ -272,20 +253,20 @@ def run_demo():
 
     async def main():
         session_id = str(uuid.uuid4())
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print("VANTAGE AI ASSESSMENT DEMO")
-        print(f"{'='*60}")
+        print(f"{'=' * 60}")
         print(f"\nSession ID: {session_id}")
         print(f"\nInput:\n{demo_input.strip()}")
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print("Running assessment...\n")
 
         app = create_vantage_app()
         result = await run_assessment(demo_input, session_id, app)
 
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print("ASSESSMENT COMPLETE")
-        print(f"{'='*60}")
+        print(f"{'=' * 60}")
         print(f"\nPhase: {result.get('current_phase')}")
 
         if result.get("feasibility_score"):
@@ -295,9 +276,9 @@ def run_demo():
             print(f"Confidence: {fs.confidence:.0%}")
 
         if result.get("executive_report"):
-            print(f"\n{'='*60}")
+            print(f"\n{'=' * 60}")
             print("EXECUTIVE REPORT")
-            print(f"{'='*60}")
+            print(f"{'=' * 60}")
             print(result["executive_report"])
 
         if result.get("errors"):
@@ -313,6 +294,7 @@ if __name__ == "__main__":
         run_demo()
     else:
         import uvicorn
+
         uvicorn.run(
             "backend.main:app",
             host=settings.api_host,

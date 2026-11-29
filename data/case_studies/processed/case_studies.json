@@ -30,7 +30,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2023,
-    "full_description": "JP Morgan developed COIN (Contract Intelligence) to analyze commercial loan agreements. The system reviews documents in seconds that previously took lawyers 360,000 hours annually. The NLP model extracts 150 attributes from each document with 99% accuracy. Key to success was starting with the most standardized contract types and gradually expanding to more complex documents."
+    "full_description": "JP Morgan developed COIN (Contract Intelligence) to analyze commercial loan agreements. The system reviews documents in seconds that previously took lawyers 360,000 hours annually. The NLP model extracts 150 attributes from each document with 99% accuracy. Key to success was starting with the most standardized contract types and gradually expanding to more complex documents.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-002",
@@ -63,7 +66,10 @@
     ],
     "source": "BCG",
     "publication_year": 2023,
-    "full_description": "Walmart implemented an ML-based demand forecasting system to replace rule-based methods. The system processes billions of transactions daily and generates forecasts for millions of SKU-store combinations. Integration with automated replenishment reduced stockouts by 30% while decreasing excess inventory by 15%."
+    "full_description": "Walmart implemented an ML-based demand forecasting system to replace rule-based methods. The system processes billions of transactions daily and generates forecasts for millions of SKU-store combinations. Integration with automated replenishment reduced stockouts by 30% while decreasing excess inventory by 15%.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-003",
@@ -97,7 +103,10 @@
     ],
     "source": "Deloitte",
     "publication_year": 2023,
-    "full_description": "Mayo Clinic developed an AI clinical decision support system that analyzes patient data and medical imaging to provide diagnostic recommendations. The system achieved 94% accuracy in pilot studies but required 2 years of clinical validation before deployment. Physician adoption was highest when AI was positioned as a 'second opinion' rather than primary diagnosis."
+    "full_description": "Mayo Clinic developed an AI clinical decision support system that analyzes patient data and medical imaging to provide diagnostic recommendations. The system achieved 94% accuracy in pilot studies but required 2 years of clinical validation before deployment. Physician adoption was highest when AI was positioned as a 'second opinion' rather than primary diagnosis.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-004",
@@ -130,7 +139,10 @@
     ],
     "source": "MIT Sloan",
     "publication_year": 2022,
-    "full_description": "UPS developed ORION (On-Road Integrated Optimization and Navigation) to optimize delivery routes. The system considers 250 million address points, package characteristics, and real-time traffic. It saves 100 million miles annually and reduces fuel consumption by 10 million gallons. The 10-year development effort required sustained executive commitment."
+    "full_description": "UPS developed ORION (On-Road Integrated Optimization and Navigation) to optimize delivery routes. The system considers 250 million address points, package characteristics, and real-time traffic. It saves 100 million miles annually and reduces fuel consumption by 10 million gallons. The 10-year development effort required sustained executive commitment.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-005",
@@ -163,7 +175,10 @@
     ],
     "source": "HBR",
     "publication_year": 2023,
-    "full_description": "Netflix's recommendation engine drives 80% of content watched on the platform. The system uses deep learning to analyze viewing patterns, content features, and contextual signals. The company estimates personalization saves $1B annually in subscriber retention. Key innovation was moving from rating-based to engagement-based signals."
+    "full_description": "Netflix's recommendation engine drives 80% of content watched on the platform. The system uses deep learning to analyze viewing patterns, content features, and contextual signals. The company estimates personalization saves $1B annually in subscriber retention. Key innovation was moving from rating-based to engagement-based signals.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-006",
@@ -196,7 +211,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2023,
-    "full_description": "Siemens implemented predictive maintenance for industrial gas turbines using IoT sensor data. The system analyzes 500+ parameters per turbine and predicts failures 2-4 weeks in advance. This extended equipment life by 15% and reduced unplanned downtime by 40%. The hybrid approach combined physics-based models with machine learning."
+    "full_description": "Siemens implemented predictive maintenance for industrial gas turbines using IoT sensor data. The system analyzes 500+ parameters per turbine and predicts failures 2-4 weeks in advance. This extended equipment life by 15% and reduced unplanned downtime by 40%. The hybrid approach combined physics-based models with machine learning.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-007",
@@ -229,7 +247,10 @@
     ],
     "source": "HBR",
     "publication_year": 2022,
-    "full_description": "Stitch Fix built a hybrid recommendation system where algorithms generate suggestions that human stylists refine. The system learns from keep/return decisions and explicit feedback. Data science is central to operations with 145+ data scientists. The human-AI collaboration model achieves higher customer satisfaction than pure algorithmic approaches."
+    "full_description": "Stitch Fix built a hybrid recommendation system where algorithms generate suggestions that human stylists refine. The system learns from keep/return decisions and explicit feedback. Data science is central to operations with 145+ data scientists. The human-AI collaboration model achieves higher customer satisfaction than pure algorithmic approaches.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-008",
@@ -262,7 +283,10 @@
     ],
     "source": "Deloitte",
     "publication_year": 2023,
-    "full_description": "Capital One built a real-time fraud detection system processing millions of transactions daily. The system reduced fraud losses by 50% while decreasing false positives by 30%. Key innovation was the streaming ML infrastructure enabling model updates in hours rather than weeks. The system uses gradient boosting ensembles with deep learning for pattern recognition."
+    "full_description": "Capital One built a real-time fraud detection system processing millions of transactions daily. The system reduced fraud losses by 50% while decreasing false positives by 30%. Key innovation was the streaming ML infrastructure enabling model updates in hours rather than weeks. The system uses gradient boosting ensembles with deep learning for pattern recognition.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-009",
@@ -295,7 +319,10 @@
     ],
     "source": "BCG",
     "publication_year": 2023,
-    "full_description": "Lemonade built AI claims processing from scratch, achieving 3-second claim approvals for simple cases. The system uses NLP to analyze claim descriptions and computer vision for damage assessment. 30% of claims are fully automated. The company's loss ratio improved by 20 points versus industry average."
+    "full_description": "Lemonade built AI claims processing from scratch, achieving 3-second claim approvals for simple cases. The system uses NLP to analyze claim descriptions and computer vision for damage assessment. 30% of claims are fully automated. The company's loss ratio improved by 20 points versus industry average.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-010",
@@ -328,7 +355,10 @@
     ],
     "source": "MIT Sloan",
     "publication_year": 2023,
-    "full_description": "Spotify extended its recommendation engine to podcasts, analyzing audio content, transcripts, and listening patterns. The system increased podcast consumption by 40% among users who received personalized recommendations. Key innovation was using audio features to bridge the cold-start problem for new podcasts."
+    "full_description": "Spotify extended its recommendation engine to podcasts, analyzing audio content, transcripts, and listening patterns. The system increased podcast consumption by 40% among users who received personalized recommendations. Key innovation was using audio features to bridge the cold-start problem for new podcasts.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-011",
@@ -361,7 +391,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2023,
-    "full_description": "Tesla developed a camera-only autonomous driving system, collecting billions of miles of real-world driving data. The neural network-based approach processes 8 cameras in real-time. While full autonomy remains elusive, the driver assistance features reduce accidents by 40%. The data advantage from deployed fleet creates a significant moat."
+    "full_description": "Tesla developed a camera-only autonomous driving system, collecting billions of miles of real-world driving data. The neural network-based approach processes 8 cameras in real-time. While full autonomy remains elusive, the driver assistance features reduce accidents by 40%. The data advantage from deployed fleet creates a significant moat.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-012",
@@ -394,7 +427,10 @@
     ],
     "source": "HBR",
     "publication_year": 2022,
-    "full_description": "Duolingo's adaptive learning system personalizes lesson difficulty, content selection, and practice timing for each learner. The system uses Bayesian knowledge tracing to estimate skill levels and spaced repetition to optimize retention. Users with personalized paths show 30% higher retention rates and complete 50% more lessons."
+    "full_description": "Duolingo's adaptive learning system personalizes lesson difficulty, content selection, and practice timing for each learner. The system uses Bayesian knowledge tracing to estimate skill levels and spaced repetition to optimize retention. Users with personalized paths show 30% higher retention rates and complete 50% more lessons.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-013",
@@ -427,7 +463,10 @@
     ],
     "source": "BCG",
     "publication_year": 2023,
-    "full_description": "Maersk implemented an AI optimization system for container logistics covering 700 vessels and millions of containers. The system optimizes empty container repositioning and vessel scheduling. Annual savings exceed $100M through reduced empty miles and better capacity utilization. The hybrid approach combines operations research with ML for demand prediction."
+    "full_description": "Maersk implemented an AI optimization system for container logistics covering 700 vessels and millions of containers. The system optimizes empty container repositioning and vessel scheduling. Annual savings exceed $100M through reduced empty miles and better capacity utilization. The hybrid approach combines operations research with ML for demand prediction.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-014",
@@ -460,7 +499,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2022,
-    "full_description": "Ant Financial developed Zhima Credit, an alternative credit scoring system using transaction, social, and behavioral data. The system enabled lending to 500M users who lacked traditional credit history. Default rates are comparable to traditional scoring while serving previously unbanked populations. The key was leveraging the rich Alipay ecosystem data."
+    "full_description": "Ant Financial developed Zhima Credit, an alternative credit scoring system using transaction, social, and behavioral data. The system enabled lending to 500M users who lacked traditional credit history. Default rates are comparable to traditional scoring while serving previously unbanked populations. The key was leveraging the rich Alipay ecosystem data.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-015",
@@ -493,7 +535,10 @@
     ],
     "source": "Deloitte",
     "publication_year": 2023,
-    "full_description": "Pfizer implemented ML models to predict molecular properties and identify promising drug candidates. The system reduced the compounds needing wet lab testing by 60% while maintaining hit rates. Graph neural networks analyze molecular structure to predict ADMET properties. The long drug development cycle means full ROI takes years to materialize."
+    "full_description": "Pfizer implemented ML models to predict molecular properties and identify promising drug candidates. The system reduced the compounds needing wet lab testing by 60% while maintaining hit rates. Graph neural networks analyze molecular structure to predict ADMET properties. The long drug development cycle means full ROI takes years to materialize.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-016",
@@ -526,7 +571,10 @@
     ],
     "source": "MIT Sloan",
     "publication_year": 2022,
-    "full_description": "Zara implemented AI-driven inventory allocation that matches their rapid fashion model. The system reallocates inventory multiple times per week based on real-time sales signals. This reduced markdowns by 25% and improved sell-through rates by 20%. The key innovation was treating inventory allocation as a continuous optimization problem rather than batch process."
+    "full_description": "Zara implemented AI-driven inventory allocation that matches their rapid fashion model. The system reallocates inventory multiple times per week based on real-time sales signals. This reduced markdowns by 25% and improved sell-through rates by 20%. The key innovation was treating inventory allocation as a continuous optimization problem rather than batch process.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-017",
@@ -559,7 +607,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2023,
-    "full_description": "Ping An automated underwriting for life and health insurance using ML models that analyze traditional and alternative data. The system processes applications in minutes instead of days, with 70% straight-through processing. Premium pricing became more accurate, reducing adverse selection by 15%. The key was building ML literacy among actuarial teams."
+    "full_description": "Ping An automated underwriting for life and health insurance using ML models that analyze traditional and alternative data. The system processes applications in minutes instead of days, with 70% straight-through processing. Premium pricing became more accurate, reducing adverse selection by 15%. The key was building ML literacy among actuarial teams.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-018",
@@ -592,7 +643,10 @@
     ],
     "source": "HBR",
     "publication_year": 2023,
-    "full_description": "Stripe built Radar, a fraud prevention system that analyzes patterns across millions of merchants. The system blocks $500M+ in fraud annually while reducing false positives by 25%. Key innovation was leveraging cross-merchant signals - fraud patterns visible across the network but invisible to individual merchants."
+    "full_description": "Stripe built Radar, a fraud prevention system that analyzes patterns across millions of merchants. The system blocks $500M+ in fraud annually while reducing false positives by 25%. Key innovation was leveraging cross-merchant signals - fraud patterns visible across the network but invisible to individual merchants.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-019",
@@ -625,7 +679,10 @@
     ],
     "source": "BCG",
     "publication_year": 2023,
-    "full_description": "John Deere integrated computer vision into farm equipment for precision agriculture. The See & Spray system identifies weeds in real-time and applies herbicide only where needed, reducing chemical use by 77%. Farmer adoption was driven by clear ROI per acre. The acquisition of Blue River Technology accelerated development by 3 years."
+    "full_description": "John Deere integrated computer vision into farm equipment for precision agriculture. The See & Spray system identifies weeds in real-time and applies herbicide only where needed, reducing chemical use by 77%. Farmer adoption was driven by clear ROI per acre. The acquisition of Blue River Technology accelerated development by 3 years.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-020",
@@ -658,7 +715,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2022,
-    "full_description": "Alibaba's Alime chatbot handles 95% of customer service inquiries during Singles Day, processing millions of conversations. The system combines intent classification, slot filling, and retrieval-based responses. Customer satisfaction scores improved 12% while reducing support costs by 50%. The key was designing conversation flows before building ML models."
+    "full_description": "Alibaba's Alime chatbot handles 95% of customer service inquiries during Singles Day, processing millions of conversations. The system combines intent classification, slot filling, and retrieval-based responses. Customer satisfaction scores improved 12% while reducing support costs by 50%. The key was designing conversation flows before building ML models.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-021",
@@ -691,7 +751,10 @@
     ],
     "source": "HBR",
     "publication_year": 2022,
-    "full_description": "Airbnb's Smart Pricing tool recommends nightly prices based on demand signals, local events, and listing characteristics. Hosts who use the tool see 13% higher revenue. The key insight was that hosts distrust 'black box' pricing - showing contributing factors increased adoption from 15% to 40%."
+    "full_description": "Airbnb's Smart Pricing tool recommends nightly prices based on demand signals, local events, and listing characteristics. Hosts who use the tool see 13% higher revenue. The key insight was that hosts distrust 'black box' pricing - showing contributing factors increased adoption from 15% to 40%.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-022",
@@ -724,7 +787,10 @@
     ],
     "source": "Deloitte",
     "publication_year": 2023,
-    "full_description": "Moderna used ML to optimize mRNA sequences for stability, expression, and immunogenicity. The platform enabled COVID-19 vaccine development in record time - 42 days from sequence to clinical candidate. ML models predict protein folding and immune response, reducing wet lab experiments by 80%. The platform now supports dozens of vaccine and therapeutic candidates."
+    "full_description": "Moderna used ML to optimize mRNA sequences for stability, expression, and immunogenicity. The platform enabled COVID-19 vaccine development in record time - 42 days from sequence to clinical candidate. ML models predict protein folding and immune response, reducing wet lab experiments by 80%. The platform now supports dozens of vaccine and therapeutic candidates.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-023",
@@ -757,7 +823,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2023,
-    "full_description": "Shell implemented predictive maintenance across offshore platforms and refineries. The system monitors 10,000+ equipment assets and predicts failures 2-6 weeks in advance. Unplanned downtime reduced by 20%, saving $50M annually. The key challenge was getting data from remote locations - edge computing and satellite links were essential."
+    "full_description": "Shell implemented predictive maintenance across offshore platforms and refineries. The system monitors 10,000+ equipment assets and predicts failures 2-6 weeks in advance. Unplanned downtime reduced by 20%, saving $50M annually. The key challenge was getting data from remote locations - edge computing and satellite links were essential.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-024",
@@ -790,7 +859,10 @@
     ],
     "source": "BCG",
     "publication_year": 2022,
-    "full_description": "Ocado built fully automated fulfillment centers with AI-coordinated robot fleets. Each warehouse has 1,000+ robots fulfilling 3,500 orders/hour. The AI system optimizes robot paths, inventory placement, and order batching. Picking efficiency is 3x traditional warehouses. The technology is now licensed to major grocery chains globally."
+    "full_description": "Ocado built fully automated fulfillment centers with AI-coordinated robot fleets. Each warehouse has 1,000+ robots fulfilling 3,500 orders/hour. The AI system optimizes robot paths, inventory placement, and order batching. Picking efficiency is 3x traditional warehouses. The technology is now licensed to major grocery chains globally.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-025",
@@ -823,7 +895,10 @@
     ],
     "source": "Deloitte",
     "publication_year": 2022,
-    "full_description": "Goldman Sachs built Marcus as a digital-first consumer lending platform with automated underwriting. The system provides instant loan decisions using ML credit models. Operational costs are 60% lower than traditional banks. However, customer acquisition costs and charge-offs during economic downturn impacted overall returns."
+    "full_description": "Goldman Sachs built Marcus as a digital-first consumer lending platform with automated underwriting. The system provides instant loan decisions using ML credit models. Operational costs are 60% lower than traditional banks. However, customer acquisition costs and charge-offs during economic downturn impacted overall returns.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-026",
@@ -856,7 +931,10 @@
     ],
     "source": "HBR",
     "publication_year": 2022,
-    "full_description": "Sephora launched Virtual Artist, allowing customers to try on thousands of products virtually. The AR system uses facial landmark detection and color modeling for realistic rendering. Customers who use Virtual Artist are 11% more likely to purchase and have 20% higher basket sizes. The buy approach using ModiFace technology reduced development time from 24 to 12 months."
+    "full_description": "Sephora launched Virtual Artist, allowing customers to try on thousands of products virtually. The AR system uses facial landmark detection and color modeling for realistic rendering. Customers who use Virtual Artist are 11% more likely to purchase and have 20% higher basket sizes. The buy approach using ModiFace technology reduced development time from 24 to 12 months.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-027",
@@ -889,7 +967,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2023,
-    "full_description": "DHL implemented AI-based route optimization across 50+ countries. The system reduced driving time by 15% and fuel consumption by 12%. Key innovation was allowing local markets to customize optimization priorities - some prioritize time windows, others fuel efficiency, others driver satisfaction. The hybrid approach combined commercial routing software with proprietary ML for demand prediction."
+    "full_description": "DHL implemented AI-based route optimization across 50+ countries. The system reduced driving time by 15% and fuel consumption by 12%. Key innovation was allowing local markets to customize optimization priorities - some prioritize time windows, others fuel efficiency, others driver satisfaction. The hybrid approach combined commercial routing software with proprietary ML for demand prediction.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-028",
@@ -922,7 +1003,10 @@
     ],
     "source": "Deloitte",
     "publication_year": 2023,
-    "full_description": "HSBC upgraded transaction monitoring with ML to improve AML detection. The system reduced false positives by 60% while improving true positive detection by 20%. Regulatory approval required extensive model documentation and validation. The hybrid approach preserved existing rule-based triggers while adding ML for pattern detection."
+    "full_description": "HSBC upgraded transaction monitoring with ML to improve AML detection. The system reduced false positives by 60% while improving true positive detection by 20%. Regulatory approval required extensive model documentation and validation. The hybrid approach preserved existing rule-based triggers while adding ML for pattern detection.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-029",
@@ -955,7 +1039,10 @@
     ],
     "source": "BCG",
     "publication_year": 2023,
-    "full_description": "Unilever implemented ML-based marketing mix modeling to optimize $8B annual marketing spend. The system provides weekly recommendations on channel allocation by brand and market. Marketing ROI improved 15% in pilot markets. Key to adoption was making recommendations actionable within existing planning cycles."
+    "full_description": "Unilever implemented ML-based marketing mix modeling to optimize $8B annual marketing spend. The system provides weekly recommendations on channel allocation by brand and market. Marketing ROI improved 15% in pilot markets. Key to adoption was making recommendations actionable within existing planning cycles.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-030",
@@ -988,7 +1075,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2023,
-    "full_description": "Waymo has invested over $5B in developing fully autonomous vehicles. The system combines lidar, cameras, and radar for perception. While operating commercial robotaxi services in limited areas, full ROI remains unrealized. The project demonstrates both the potential and challenges of safety-critical AI at scale."
+    "full_description": "Waymo has invested over $5B in developing fully autonomous vehicles. The system combines lidar, cameras, and radar for perception. While operating commercial robotaxi services in limited areas, full ROI remains unrealized. The project demonstrates both the potential and challenges of safety-critical AI at scale.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-031",
@@ -1021,7 +1111,10 @@
     ],
     "source": "Deloitte",
     "publication_year": 2023,
-    "full_description": "Roche developed AI-powered digital pathology for cancer diagnosis. The system analyzes tissue images and highlights regions of interest for pathologist review. Diagnostic accuracy improved 8% while review time decreased 30%. FDA approval required a 18-month clinical validation process with multiple sites."
+    "full_description": "Roche developed AI-powered digital pathology for cancer diagnosis. The system analyzes tissue images and highlights regions of interest for pathologist review. Diagnostic accuracy improved 8% while review time decreased 30%. FDA approval required a 18-month clinical validation process with multiple sites.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-032",
@@ -1054,7 +1147,10 @@
     ],
     "source": "MIT Sloan",
     "publication_year": 2022,
-    "full_description": "Hilton upgraded revenue management with ML-based demand forecasting and price optimization. The system makes millions of pricing decisions daily across properties. RevPAR improved 3-5% in properties using the new system. Key innovation was automated price implementation - previous systems required manual approval of each change."
+    "full_description": "Hilton upgraded revenue management with ML-based demand forecasting and price optimization. The system makes millions of pricing decisions daily across properties. RevPAR improved 3-5% in properties using the new system. Key innovation was automated price implementation - previous systems required manual approval of each change.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-033",
@@ -1087,7 +1183,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2023,
-    "full_description": "P&G created digital twins of manufacturing processes combining physics-based models with ML. The system optimizes parameters like temperature, pressure, and timing in real-time. Quality defects reduced 20% and energy consumption decreased 15% on pilot lines. The approach is now scaling across 50+ manufacturing sites."
+    "full_description": "P&G created digital twins of manufacturing processes combining physics-based models with ML. The system optimizes parameters like temperature, pressure, and timing in real-time. Quality defects reduced 20% and energy consumption decreased 15% on pilot lines. The approach is now scaling across 50+ manufacturing sites.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-034",
@@ -1120,7 +1219,10 @@
     ],
     "source": "BCG",
     "publication_year": 2023,
-    "full_description": "Grab optimized driver allocation across Southeast Asia using ML for demand prediction and matching. The system reduced wait times by 20% and improved driver utilization by 15%. Key innovation was proactive driver positioning - sending drivers to predicted demand hotspots before requests arrive. The approach varies significantly by city based on local traffic patterns."
+    "full_description": "Grab optimized driver allocation across Southeast Asia using ML for demand prediction and matching. The system reduced wait times by 20% and improved driver utilization by 15%. Key innovation was proactive driver positioning - sending drivers to predicted demand hotspots before requests arrive. The approach varies significantly by city based on local traffic patterns.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-035",
@@ -1153,7 +1255,10 @@
     ],
     "source": "HBR",
     "publication_year": 2022,
-    "full_description": "Adobe built Sensei as an AI platform powering features across Creative Cloud. Capabilities include auto-tagging, background removal, content-aware fill, and style transfer. User productivity improved 30% for common tasks. The platform approach allowed AI capabilities to be deployed across Photoshop, Illustrator, and Premiere with shared investment."
+    "full_description": "Adobe built Sensei as an AI platform powering features across Creative Cloud. Capabilities include auto-tagging, background removal, content-aware fill, and style transfer. User productivity improved 30% for common tasks. The platform approach allowed AI capabilities to be deployed across Photoshop, Illustrator, and Premiere with shared investment.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-036",
@@ -1186,7 +1291,10 @@
     ],
     "source": "Deloitte",
     "publication_year": 2022,
-    "full_description": "Optum built population health analytics identifying high-risk patients and optimal interventions. The system processes claims data for 100M+ members to predict hospitalizations and chronic disease progression. Care management programs targeting ML-identified patients reduced costs 8-12%. The key was connecting risk prediction with actionable care protocols."
+    "full_description": "Optum built population health analytics identifying high-risk patients and optimal interventions. The system processes claims data for 100M+ members to predict hospitalizations and chronic disease progression. Care management programs targeting ML-identified patients reduced costs 8-12%. The key was connecting risk prediction with actionable care protocols.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-037",
@@ -1219,7 +1327,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2022,
-    "full_description": "Coca-Cola implemented AI analytics across vending machines for inventory optimization and dynamic pricing. IoT sensors report inventory levels and sales in real-time. The system optimizes product mix by location and adjusts pricing based on demand. Stockouts reduced 25% and revenue per machine increased 10%."
+    "full_description": "Coca-Cola implemented AI analytics across vending machines for inventory optimization and dynamic pricing. IoT sensors report inventory levels and sales in real-time. The system optimizes product mix by location and adjusts pricing based on demand. Stockouts reduced 25% and revenue per machine increased 10%.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-038",
@@ -1252,7 +1363,10 @@
     ],
     "source": "HBR",
     "publication_year": 2023,
-    "full_description": "Mastercard built a data analytics business leveraging aggregated transaction insights. Products include spend benchmarking for merchants, location analytics for real estate, and economic indicators for governments. Revenue from data services now exceeds $1B annually. Privacy-by-design approach enabled regulatory compliance across jurisdictions."
+    "full_description": "Mastercard built a data analytics business leveraging aggregated transaction insights. Products include spend benchmarking for merchants, location analytics for real estate, and economic indicators for governments. Revenue from data services now exceeds $1B annually. Privacy-by-design approach enabled regulatory compliance across jurisdictions.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-039",
@@ -1285,7 +1399,10 @@
     ],
     "source": "BCG",
     "publication_year": 2023,
-    "full_description": "BMW implemented computer vision quality inspection across production lines. The system detects paint defects, assembly errors, and dimensional variations in real-time. Defect detection rate improved 25% over manual inspection while reducing inspection time 40%. Synthetic data generation was key for training on rare defect types."
+    "full_description": "BMW implemented computer vision quality inspection across production lines. The system detects paint defects, assembly errors, and dimensional variations in real-time. Defect detection rate improved 25% over manual inspection while reducing inspection time 40%. Synthetic data generation was key for training on rare defect types.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-040",
@@ -1318,7 +1435,10 @@
     ],
     "source": "MIT Sloan",
     "publication_year": 2022,
-    "full_description": "Zappos implemented AI to augment customer service agents while preserving their famous service culture. The system provides real-time response suggestions, customer history summaries, and sentiment alerts. Agent handle time decreased 20% while satisfaction scores improved. The key was positioning AI as removing toil, not replacing human connection."
+    "full_description": "Zappos implemented AI to augment customer service agents while preserving their famous service culture. The system provides real-time response suggestions, customer history summaries, and sentiment alerts. Agent handle time decreased 20% while satisfaction scores improved. The key was positioning AI as removing toil, not replacing human connection.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-041",
@@ -1351,7 +1471,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2023,
-    "full_description": "Cargill built ML models predicting crop yields using satellite imagery, weather data, and agronomic inputs. The system provides probabilistic forecasts informing trading decisions. Trading performance improved 15% on positions informed by the model. Key innovation was combining satellite-based vegetation indices with ground truth crop data."
+    "full_description": "Cargill built ML models predicting crop yields using satellite imagery, weather data, and agronomic inputs. The system provides probabilistic forecasts informing trading decisions. Trading performance improved 15% on positions informed by the model. Key innovation was combining satellite-based vegetation indices with ground truth crop data.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-042",
@@ -1384,7 +1507,10 @@
     ],
     "source": "BCG",
     "publication_year": 2023,
-    "full_description": "H&M implemented AI demand forecasting specifically to reduce overproduction. The system improved forecast accuracy 20%, reducing unsold inventory and associated waste. The initiative was part of broader sustainability commitment including garment collection and recycling. Financial ROI was modest but brand value impact was significant."
+    "full_description": "H&M implemented AI demand forecasting specifically to reduce overproduction. The system improved forecast accuracy 20%, reducing unsold inventory and associated waste. The initiative was part of broader sustainability commitment including garment collection and recycling. Financial ROI was modest but brand value impact was significant.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-043",
@@ -1417,7 +1543,10 @@
     ],
     "source": "Deloitte",
     "publication_year": 2022,
-    "full_description": "Travelers implemented ML-based claim triage to predict complexity and optimize routing. The system analyzes claim text, policy details, and historical patterns. Claim cycle time reduced 25% and adjuster productivity improved 20%. The key insight was that routing optimization had faster payback than full claims automation."
+    "full_description": "Travelers implemented ML-based claim triage to predict complexity and optimize routing. The system analyzes claim text, policy details, and historical patterns. Claim cycle time reduced 25% and adjuster productivity improved 20%. The key insight was that routing optimization had faster payback than full claims automation.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-044",
@@ -1450,7 +1579,10 @@
     ],
     "source": "HBR",
     "publication_year": 2022,
-    "full_description": "Domino's built ML models predicting delivery times by modeling kitchen production, driver availability, and traffic. Prediction accuracy improved from +/- 10 minutes to +/- 3 minutes. Customer satisfaction scores increased 15% from more accurate time promises. The system also optimizes driver dispatch to minimize total delivery time across orders."
+    "full_description": "Domino's built ML models predicting delivery times by modeling kitchen production, driver availability, and traffic. Prediction accuracy improved from +/- 10 minutes to +/- 3 minutes. Customer satisfaction scores increased 15% from more accurate time promises. The system also optimizes driver dispatch to minimize total delivery time across orders.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-045",
@@ -1483,7 +1615,10 @@
     ],
     "source": "McKinsey",
     "publication_year": 2022,
-    "full_description": "Rolls-Royce monitors jet engines in real-time using 25 sensors per engine. The AI system predicts component degradation and recommends maintenance. The power-by-the-hour business model aligns incentives - Rolls-Royce is paid for engine availability, not repairs. Unscheduled engine removals reduced 40%, saving airlines significant operational disruption."
+    "full_description": "Rolls-Royce monitors jet engines in real-time using 25 sensors per engine. The AI system predicts component degradation and recommends maintenance. The power-by-the-hour business model aligns incentives - Rolls-Royce is paid for engine availability, not repairs. Unscheduled engine removals reduced 40%, saving airlines significant operational disruption.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-046",
@@ -1516,7 +1651,10 @@
     ],
     "source": "BCG",
     "publication_year": 2023,
-    "full_description": "Target built personalized marketing using ML to predict guest preferences and optimize offer timing. The system processes transactions, browsing, and loyalty data to generate individualized recommendations. Marketing ROI improved 25% on personalized campaigns. Key innovation was managing offer frequency to avoid fatigue while maximizing engagement."
+    "full_description": "Target built personalized marketing using ML to predict guest preferences and optimize offer timing. The system processes transactions, browsing, and loyalty data to generate individualized recommendations. Marketing ROI improved 25% on personalized campaigns. Key innovation was managing offer frequency to avoid fatigue while maximizing engagement.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-047",
@@ -1549,7 +1687,10 @@
     ],
     "source": "Deloitte",
     "publication_year": 2023,
-    "full_description": "Allstate developed computer vision to assess vehicle damage from customer photos. The system classifies damage type, affected parts, and severity. Claim cycle time for photo-eligible claims reduced from 10 days to 3 days. The hybrid workflow routes complex cases to human adjusters while automating straightforward damage."
+    "full_description": "Allstate developed computer vision to assess vehicle damage from customer photos. The system classifies damage type, affected parts, and severity. Claim cycle time for photo-eligible claims reduced from 10 days to 3 days. The hybrid workflow routes complex cases to human adjusters while automating straightforward damage.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-048",
@@ -1582,7 +1723,10 @@
     ],
     "source": "MIT Sloan",
     "publication_year": 2023,
-    "full_description": "Kroger built a retail media network leveraging ML to target advertising based on shopper purchase history. The system provides closed-loop attribution connecting ad exposure to actual purchases. Retail media revenue exceeded $1B with 80%+ margins. Key advantage is proving actual sales impact versus traditional digital advertising."
+    "full_description": "Kroger built a retail media network leveraging ML to target advertising based on shopper purchase history. The system provides closed-loop attribution connecting ad exposure to actual purchases. Retail media revenue exceeded $1B with 80%+ margins. Key advantage is proving actual sales impact versus traditional digital advertising.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-049",
@@ -1615,7 +1759,10 @@
     ],
     "source": "HBR",
     "publication_year": 2023,
-    "full_description": "Gong built revenue intelligence analyzing sales conversations using NLP. The system identifies winning behaviors, provides coaching recommendations, and improves forecast accuracy. Customers report 20%+ improvement in win rates. Key insight was making the tool valuable to individual reps for coaching, not just management surveillance."
+    "full_description": "Gong built revenue intelligence analyzing sales conversations using NLP. The system identifies winning behaviors, provides coaching recommendations, and improves forecast accuracy. Customers report 20%+ improvement in win rates. Key insight was making the tool valuable to individual reps for coaching, not just management surveillance.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   },
   {
     "id": "cs-050",
@@ -1648,6 +1795,9 @@
     ],
     "source": "BCG",
     "publication_year": 2022,
-    "full_description": "Spotify implemented automatic transcription across millions of podcast episodes. The system enables within-episode search and accessibility features. Transcripts also power content recommendations and advertising targeting. The hybrid approach using commercial ASR with internal post-processing balanced quality with cost."
+    "full_description": "Spotify implemented automatic transcription across millions of podcast episodes. The system enables within-episode search and accessibility features. Transcripts also power content recommendations and advertising targeting. The hybrid approach using commercial ASR with internal post-processing balanced quality with cost.",
+    "evidence_status": "unverified_seed",
+    "source_url": null,
+    "source_record": "data/case_studies/processed/case_studies.json"
   }
 ]
