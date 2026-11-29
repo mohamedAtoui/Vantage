@@ -64,6 +64,8 @@ Return JSON matching this schema: {schema}
 Identify assumptions explicitly. Cite only IDs in the supplied verified records in evidence_ids.
 Use an empty evidence_ids list when no verified source supports the recommendation.
 Do not invent publications, success rates, case outcomes or financial measurements.
+Source-backed records establish attributed page claims, not independent audited outcomes.
+Null quantities are unknown. Adoption or hours saved do not establish ROI or cash savings.
 Propose measurable pilot acceptance criteria and explain remaining evidence gaps.
 """
     )

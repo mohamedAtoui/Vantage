@@ -65,10 +65,9 @@ def render_report(state: VantageState) -> str:
             "Alternatives:",
             "",
             *[f"- {value}" for value in strategy.alternatives],
-            "",
-            "Plan:",
-            "",
         ]
+        if strategy.roadmap:
+            lines += ["", "Plan:", ""]
         for phase in strategy.roadmap:
             lines += [
                 f"- {phase.name}: {'; '.join(phase.objectives)}",
@@ -98,11 +97,7 @@ def render_report(state: VantageState) -> str:
     )
     supported = [key for key in strategy.evidence_ids if key in verified] if strategy else []
     if supported:
-        lines += [
-            "",
-            "Recommendation source links:",
-            *[f"- [{key}: {verified[key].title}]({verified[key].source_url})" for key in supported],
-        ]
+        lines += ["", "The recommendation cites the source records marked below."]
     else:
         lines += [
             "",
@@ -111,9 +106,17 @@ def render_report(state: VantageState) -> str:
     if benchmarks:
         for case in benchmarks.similar_cases:
             if case.id in verified:
-                lines.append(
-                    f"- [{case.id}: {case.title}]({case.source_url}) — curator-marked verified."
-                )
+                usage = "cited by recommendation" if case.id in supported else "background record"
+                lines += [
+                    "",
+                    f"- [{case.id}: {case.title}]({case.source_url}) — source-backed; {usage}.",
+                    f"  Attribution: {case.source_attribution or 'not recorded'}.",
+                    f"  Published: {case.source_published_on or 'not stated'}; "
+                    f"accessed: {case.source_accessed_on or 'not recorded'}.",
+                    *[f"  - {value}" for value in case.reported_outcomes],
+                ]
+                if case.source_date_note:
+                    lines.append(f"  Date note: {case.source_date_note}")
             else:
                 # Link only the checked-in fixture, never a generated path.
                 link = (

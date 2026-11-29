@@ -17,6 +17,7 @@ sys.path.insert(0, str(project_root))
 
 from backend.services.chroma_client import (  # noqa: E402
     ChromaService,
+    load_bundled_case_studies,
     load_case_studies_from_json,
 )
 
@@ -25,7 +26,7 @@ logger = logging.getLogger(__name__)
 
 
 def seed_database(
-    json_path: str,
+    json_path: str | None = None,
     clear_existing: bool = False,
 ) -> dict:
     """
@@ -41,7 +42,9 @@ def seed_database(
     logger.info(f"Loading case studies from: {json_path}")
 
     # Load case studies from JSON
-    case_studies = load_case_studies_from_json(json_path)
+    case_studies = (
+        load_case_studies_from_json(json_path) if json_path else load_bundled_case_studies()
+    )
     logger.info(f"Loaded {len(case_studies)} case studies")
 
     # Initialize ChromaDB service
@@ -120,8 +123,8 @@ def main():
     parser.add_argument(
         "--json-path",
         type=str,
-        default=str(project_root / "data" / "case_studies" / "processed" / "case_studies.json"),
-        help="Path to case studies JSON file",
+        default=None,
+        help="Custom JSON; default loads separate bundled seed and source-backed records",
     )
     parser.add_argument(
         "--clear",

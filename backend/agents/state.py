@@ -9,8 +9,10 @@ from decimal import Decimal
 from typing import Annotated, Literal, Optional
 
 from langgraph.graph.message import add_messages
-from pydantic import BaseModel, Field, HttpUrl, model_validator
+from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
+
+from backend.models.evidence import SourceEvidence
 
 # =============================================================================
 # Domain Models - Structured outputs from each agent
@@ -162,7 +164,7 @@ class ROIProjection(BaseModel):
     assumptions: list[str] = Field(description="Key assumptions underlying the projection")
 
 
-class CaseStudy(BaseModel):
+class CaseStudy(SourceEvidence):
     """A benchmark case study from the knowledge base"""
 
     id: str = Field(description="Unique identifier")
@@ -171,34 +173,19 @@ class CaseStudy(BaseModel):
     industry: str
     use_case_category: str = Field(description="Type of AI use case")
 
-    implementation_approach: Literal["build", "buy", "hybrid"]
-    timeline_months: int
-    team_size: int
-    total_investment: float
-
-    roi_achieved: float = Field(
-        allow_inf_nan=False,
-        description="ROI claimed by this record; observed only if separately verified",
+    implementation_approach: Literal["build", "buy", "hybrid"] | None = None
+    timeline_months: int | None = Field(default=None, ge=0)
+    team_size: int | None = Field(default=None, ge=0)
+    total_investment: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    roi_achieved: float | None = Field(
+        default=None, allow_inf_nan=False, description="Reported ROI; null when not supplied"
     )
-    payback_months: int
-    success_level: Literal["high", "medium", "low", "failed"]
+    payback_months: int | None = Field(default=None, ge=0)
+    success_level: Literal["high", "medium", "low", "failed"] | None = None
 
     key_challenges: list[str]
     success_factors: list[str]
     lessons_learned: list[str]
-
-    source: str = Field(
-        description="Named source claim; verified only when evidence_status says so"
-    )
-    source_url: HttpUrl | None = None
-    source_record: str | None = None
-    evidence_status: Literal["unverified_seed", "verified_source"] = "unverified_seed"
-
-    @model_validator(mode="after")
-    def require_verified_url(self):
-        if self.evidence_status == "verified_source" and self.source_url is None:
-            raise ValueError("A verified case requires a source URL")
-        return self
 
     relevance_score: float = Field(ge=0, le=1, description="How relevant to current assessment")
 
@@ -212,12 +199,15 @@ class BenchmarkResult(BaseModel):
     industry_insights: list[str] = Field(description="Industry-specific observations")
 
     average_roi: float | None = Field(
-        description="Average ROI of verified cases; null without verified evidence"
+        description="Mean reported ROI among source-backed cases supplying ROI; null if absent"
     )
     success_rate: float | None = Field(
-        ge=0, le=1, description="Verified-case success fraction; null without evidence"
+        ge=0,
+        le=1,
+        description="Descriptive high/medium fraction among source-backed cases supplying a rating",
     )
-    typical_timeline: str = Field(description="Typical implementation timeline")
+    typical_timeline: str = Field(description="Reported timeline range; missing values excluded")
+    metric_counts: dict[str, int] = Field(default_factory=dict)
 
     confidence: float = Field(
         ge=0,

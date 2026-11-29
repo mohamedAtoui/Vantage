@@ -22,6 +22,17 @@ def build_benchmark_result(retrieved: list[dict], selected_ids: list[str] | None
         cases.append(CaseStudy(**values))
     verified = [case for case in cases if case.evidence_status == "verified_source"]
 
+    rois = [case.roi_achieved for case in verified if case.roi_achieved is not None]
+    ratings = [case.success_level for case in verified if case.success_level is not None]
+    timelines = [case.timeline_months for case in verified if case.timeline_months is not None]
+
+    if timelines:
+        timeline_range = f"{min(timelines)}–{max(timelines)} months"
+    elif verified:
+        timeline_range = "No reported timeline"
+    else:
+        timeline_range = "No verified cases"
+
     def sourced(field):
         return [f"[{case.id}] {value}" for case in verified for value in getattr(case, field)]
 
@@ -30,19 +41,16 @@ def build_benchmark_result(retrieved: list[dict], selected_ids: list[str] | None
         success_patterns=sourced("success_factors"),
         failure_modes=sourced("key_challenges"),
         industry_insights=sourced("lessons_learned"),
-        average_roi=sum(case.roi_achieved for case in verified) / len(verified)
-        if verified
+        average_roi=sum(rois) / len(rois) if rois else None,
+        success_rate=sum(rating in ("high", "medium") for rating in ratings) / len(ratings)
+        if ratings
         else None,
-        success_rate=sum(case.success_level in ("high", "medium") for case in verified)
-        / len(verified)
-        if verified
-        else None,
-        typical_timeline=(
-            f"{min(case.timeline_months for case in verified)}–"
-            f"{max(case.timeline_months for case in verified)} months"
-        )
-        if verified
-        else "No verified cases",
+        typical_timeline=timeline_range,
+        metric_counts={
+            "roi": len(rois),
+            "success_rating": len(ratings),
+            "timeline": len(timelines),
+        },
         confidence=0,  # Similarity does not establish evidence quality.
     )
 
@@ -80,8 +88,10 @@ def format_benchmark_summary(result: BenchmarkResult) -> str:
         [
             "## Source records",
             "",
-            f"{len(result.similar_cases)} records; {verified} curator-verified sources.",
-            "Unverified seed values are excluded from aggregate benchmark metrics.",
+            f"{len(result.similar_cases)} records; {verified} source-backed records. "
+            "Claims remain attributed.",
+            "Unverified seeds and missing quantities are excluded from benchmark metrics.",
+            f"Reported metric counts: {result.metric_counts}.",
             "",
             *[
                 f"- [{case.id}] {case.title} — {case.evidence_status}"
