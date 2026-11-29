@@ -57,14 +57,14 @@ def technical_analyst(state: VantageState) -> dict:
 {assessment.current_state}
 
 ## Pain Points
-{chr(10).join(f'- {p}' for p in assessment.pain_points)}
+{chr(10).join(f"- {p}" for p in assessment.pain_points)}
 
 ## Constraints
-{chr(10).join(f'- {c}' for c in assessment.constraints) if assessment.constraints else 'None specified'}
+{chr(10).join(assessment.constraints) or "None specified"}
 
 ## Additional Context
-- Budget Range: {assessment.budget_range or 'Not specified'}
-- Timeline: {assessment.timeline_preference or 'Not specified'}
+- Budget Range: {assessment.budget_range or "Not specified"}
+- Timeline: {assessment.timeline_preference or "Not specified"}
 
 ---
 
@@ -89,7 +89,7 @@ Remember:
 - data_readiness: Higher = better prepared
 - organizational_capacity: Higher = more capable
 - implementation_risk: Higher = more risky
-- overall_score = (technical×0.25 + data×0.30 + org×0.25 + (10-risk)×0.20)
+- overall_score = ((11-technical)×0.25 + data×0.30 + org×0.25 + (11-risk)×0.20)
 - go >= 6.5, conditional 4.5-6.5, no_go < 4.5"""
 
     try:
@@ -104,40 +104,21 @@ Remember:
         response_text = response.content[0].text
 
         # Parse JSON from response
-        json_match = response_text.split("```json")[-1].split("```")[0] if "```json" in response_text else response_text
+        json_match = (
+            response_text.split("```json")[-1].split("```")[0]
+            if "```json" in response_text
+            else response_text
+        )
         data = json.loads(json_match.strip())
 
         # Validate with Pydantic
-        feasibility_score = FeasibilityScore(**data)
+        feasibility_score = feasibility_from_model(data)
 
-        # Create formatted summary
-        score_bar = lambda score: "█" * int(score) + "░" * (10 - int(score))
-
-        summary = f"""## Technical Feasibility Analysis
-
-### Dimension Scores
-
-| Dimension | Score | Assessment |
-|-----------|-------|------------|
-| Technical Complexity | {score_bar(feasibility_score.technical_complexity)} {feasibility_score.technical_complexity}/10 | {"Low" if feasibility_score.technical_complexity <= 3 else "Moderate" if feasibility_score.technical_complexity <= 6 else "High"} complexity |
-| Data Readiness | {score_bar(feasibility_score.data_readiness)} {feasibility_score.data_readiness}/10 | {"Poor" if feasibility_score.data_readiness <= 3 else "Adequate" if feasibility_score.data_readiness <= 6 else "Strong"} |
-| Org Capacity | {score_bar(feasibility_score.organizational_capacity)} {feasibility_score.organizational_capacity}/10 | {"Limited" if feasibility_score.organizational_capacity <= 3 else "Moderate" if feasibility_score.organizational_capacity <= 6 else "High"} |
-| Implementation Risk | {score_bar(feasibility_score.implementation_risk)} {feasibility_score.implementation_risk}/10 | {"Low" if feasibility_score.implementation_risk <= 3 else "Moderate" if feasibility_score.implementation_risk <= 6 else "High"} risk |
-
-### Overall Feasibility Score: {feasibility_score.overall_score:.1f}/10
-
-**Recommendation: {feasibility_score.go_no_go.upper()}** (Confidence: {feasibility_score.confidence:.0%})
-
-**Rationale:** {feasibility_score.rationale}
-
-### Key Bottlenecks
-{chr(10).join(f'- {b}' for b in feasibility_score.bottlenecks)}
-
-### Recommendations
-{chr(10).join(f'- {r}' for r in feasibility_score.recommendations)}
-
----
-*Proceeding to {"financial analysis" if feasibility_score.go_no_go != "no_go" else "generating final report"}...*"""
+        summary = (
+            f"Feasibility judgment: {feasibility_score.go_no_go.upper()} "
+            f"({feasibility_score.overall_score:.1f}/10).\n"
+            f"{feasibility_score.rationale}\nScores are subjective and require review."
+        )
 
         return {
             "feasibility_score": feasibility_score,
@@ -156,3 +137,16 @@ Remember:
             "errors": state.get("errors", []) + [f"Technical analysis error: {str(e)}"],
             "retry_count": state.get("retry_count", 0) + 1,
         }
+
+
+def feasibility_from_model(data: dict) -> FeasibilityScore:
+    result = FeasibilityScore.model_validate(data)
+    score = (
+        (11 - result.technical_complexity) * 0.25
+        + result.data_readiness * 0.30
+        + result.organizational_capacity * 0.25
+        + (11 - result.implementation_risk) * 0.20
+    )
+    result.overall_score = round(score, 2)
+    result.go_no_go = "go" if score >= 6.5 else "conditional" if score >= 4.5 else "no_go"
+    return result

@@ -10,8 +10,6 @@ import logging
 from pathlib import Path
 from typing import Optional
 
-import chromadb
-from chromadb.config import Settings as ChromaSettings
 from pydantic import BaseModel
 
 from backend.config import get_settings
@@ -41,6 +39,9 @@ class CaseStudyDocument(BaseModel):
     lessons_learned: list[str]
     source: str
     publication_year: int
+    source_url: str | None = None
+    source_record: str | None = None
+    evidence_status: str = "unverified_seed"
     full_description: str
 
     def to_embedding_text(self) -> str:
@@ -54,8 +55,8 @@ Approach: {self.implementation_approach}
 ROI: {self.roi_achieved}% over {self.timeline_months} months
 Success Level: {self.success_level}
 
-Key Challenges: {', '.join(self.key_challenges)}
-Success Factors: {', '.join(self.success_factors)}
+Key Challenges: {", ".join(self.key_challenges)}
+Success Factors: {", ".join(self.success_factors)}
 
 {self.full_description}
 """.strip()
@@ -76,6 +77,7 @@ Success Factors: {', '.join(self.success_factors)}
             "success_level": self.success_level,
             "source": self.source,
             "publication_year": self.publication_year,
+            "record_json": self.model_dump_json(),
         }
 
 
@@ -101,6 +103,11 @@ class ChromaService:
             persist_directory: Directory for persistent storage
             collection_name: Name of the collection
         """
+        try:
+            import chromadb
+            from chromadb.config import Settings as ChromaSettings
+        except ImportError as exc:
+            raise RuntimeError("Install retrieval dependencies with: uv sync --extra rag") from exc
         self.persist_directory = persist_directory or settings.chroma_persist_dir
         self.collection_name = collection_name or settings.chroma_collection_name
 
@@ -121,8 +128,7 @@ class ChromaService:
         )
 
         logger.info(
-            f"ChromaDB initialized: {self.collection_name} "
-            f"({self.collection.count()} documents)"
+            f"ChromaDB initialized: {self.collection_name} ({self.collection.count()} documents)"
         )
 
     def add_case_study(self, case_study: CaseStudyDocument) -> None:
@@ -209,11 +215,10 @@ class ChromaService:
                 # ChromaDB returns L2 distance, so smaller is better
                 relevance = max(0, 1 - (distance / 2))
 
-                case_studies.append({
-                    "id": doc_id,
-                    "relevance_score": relevance,
-                    **metadata,
-                })
+                original = json.loads(metadata.get("record_json", "{}"))
+                case_studies.append(
+                    {**(original or metadata), "id": doc_id, "relevance_score": relevance}
+                )
 
         return case_studies
 

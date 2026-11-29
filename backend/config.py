@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     embedding_model: str = "text-embedding-3-small"
 
     # API Server
-    api_host: str = "0.0.0.0"
+    api_host: str = "127.0.0.1"
     api_port: int = 8000
 
     # ChromaDB

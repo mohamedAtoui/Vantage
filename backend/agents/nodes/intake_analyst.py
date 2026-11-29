@@ -51,7 +51,7 @@ def intake_analyst(state: VantageState) -> dict:
         messages.append({"role": "user", "content": user_input})
 
     # Request structured extraction
-    extraction_prompt = """Based on the user's input, extract structured information for an AI investment assessment.
+    extraction_prompt = """Extract the proposed AI project from the user's input.
 
 Return your response as a JSON object matching this schema:
 {
@@ -66,7 +66,7 @@ Return your response as a JSON object matching this schema:
     "timeline_preference": "string or null"
 }
 
-If any information is unclear or missing, make reasonable inferences based on context and industry norms.
+Mark unclear or missing information as unknown. Do not invent business facts.
 Wrap your JSON in ```json``` code blocks."""
 
     messages.append({"role": "user", "content": extraction_prompt})
@@ -83,7 +83,11 @@ Wrap your JSON in ```json``` code blocks."""
         response_text = response.content[0].text
 
         # Parse JSON from response
-        json_match = response_text.split("```json")[-1].split("```")[0] if "```json" in response_text else response_text
+        json_match = (
+            response_text.split("```json")[-1].split("```")[0]
+            if "```json" in response_text
+            else response_text
+        )
         data = json.loads(json_match.strip())
 
         # Validate with Pydantic
@@ -101,10 +105,10 @@ Wrap your JSON in ```json``` code blocks."""
 **Current State:** {assessment_request.current_state}
 
 **Key Pain Points:**
-{chr(10).join(f'- {p}' for p in assessment_request.pain_points)}
+{chr(10).join(f"- {p}" for p in assessment_request.pain_points)}
 
 **Constraints:**
-{chr(10).join(f'- {c}' for c in assessment_request.constraints) if assessment_request.constraints else '- None specified'}
+{chr(10).join(assessment_request.constraints) or "None specified"}
 
 ---
 *Proceeding to technical feasibility analysis...*"""

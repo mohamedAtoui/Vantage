@@ -15,8 +15,8 @@ import logging
 from typing import Literal
 
 from langgraph.checkpoint.memory import MemorySaver
-from langgraph.constants import Send
 from langgraph.graph import END, StateGraph
+from langgraph.types import Send
 
 from backend.agents.nodes.benchmark_researcher import benchmark_researcher
 from backend.agents.nodes.financial_modeler import financial_modeler
@@ -91,7 +91,7 @@ def route_after_analysis(state: VantageState) -> Literal["financial_modeler", "r
 
     # Low feasibility = skip financial modeling
     if feasibility.go_no_go == "no_go":
-        logger.info(f"Skipping financial modeling: no-go recommendation")
+        logger.info("Skipping financial modeling: no-go recommendation")
         return "report_generator"
 
     return "financial_modeler"
@@ -230,7 +230,7 @@ def build_vantage_graph() -> StateGraph:
         {
             "financial_modeler": "financial_modeler",
             "report_generator": "report_generator",
-        }
+        },
     )
 
     # Financial modeler to strategist
@@ -243,7 +243,7 @@ def build_vantage_graph() -> StateGraph:
         {
             "human_review": "human_review",
             "report_generator": "report_generator",
-        }
+        },
     )
 
     # Human review routes to report
@@ -252,7 +252,7 @@ def build_vantage_graph() -> StateGraph:
         route_after_human_review,
         {
             "report_generator": "report_generator",
-        }
+        },
     )
 
     # Report generator is the final node
