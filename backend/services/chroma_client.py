@@ -10,15 +10,16 @@ import logging
 from pathlib import Path
 from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import Field
 
 from backend.config import get_settings
+from backend.models.evidence import SourceEvidence
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
 
 
-class CaseStudyDocument(BaseModel):
+class CaseStudyDocument(SourceEvidence):
     """Case study document for embedding and retrieval."""
 
     id: str
@@ -27,33 +28,35 @@ class CaseStudyDocument(BaseModel):
     industry: str
     use_case_category: str
     use_case_description: str
-    implementation_approach: str
-    timeline_months: int
-    team_size: int
-    total_investment: float
-    roi_achieved: float
-    payback_months: int
-    success_level: str
+    implementation_approach: str | None = None
+    timeline_months: int | None = Field(default=None, ge=0)
+    team_size: int | None = Field(default=None, ge=0)
+    total_investment: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    roi_achieved: float | None = Field(default=None, allow_inf_nan=False)
+    payback_months: int | None = Field(default=None, ge=0)
+    success_level: str | None = None
     key_challenges: list[str]
     success_factors: list[str]
     lessons_learned: list[str]
-    source: str
-    publication_year: int
-    source_url: str | None = None
-    source_record: str | None = None
-    evidence_status: str = "unverified_seed"
+    publication_year: int | None = None
     full_description: str
 
     def to_embedding_text(self) -> str:
         """Generate text for embedding that captures key aspects."""
+        roi = f"{self.roi_achieved}%" if self.roi_achieved is not None else "not reported"
+        timeline = (
+            f"{self.timeline_months} months" if self.timeline_months is not None else "not reported"
+        )
         return f"""
 {self.title}
 Industry: {self.industry}
 Use Case: {self.use_case_category} - {self.use_case_description}
 Company Size: {self.company_size}
-Approach: {self.implementation_approach}
-ROI: {self.roi_achieved}% over {self.timeline_months} months
-Success Level: {self.success_level}
+Approach: {self.implementation_approach or "not reported"}
+Evidence: {self.evidence_status}; {self.source_attribution or "attribution unspecified"}
+Reported ROI: {roi}
+Reported timeline: {timeline}
+Reported outcomes: {"; ".join(self.reported_outcomes) or "not supplied"}
 
 Key Challenges: {", ".join(self.key_challenges)}
 Success Factors: {", ".join(self.success_factors)}
@@ -63,7 +66,7 @@ Success Factors: {", ".join(self.success_factors)}
 
     def to_metadata(self) -> dict:
         """Extract metadata for filtering."""
-        return {
+        values = {
             "title": self.title,
             "company_size": self.company_size,
             "industry": self.industry,
@@ -79,6 +82,8 @@ Success Factors: {", ".join(self.success_factors)}
             "publication_year": self.publication_year,
             "record_json": self.model_dump_json(),
         }
+        # Chroma metadata cannot contain null; record_json retains explicit nulls.
+        return {key: value for key, value in values.items() if value is not None}
 
 
 class ChromaService:
@@ -262,6 +267,19 @@ def load_case_studies_from_json(file_path: str) -> list[CaseStudyDocument]:
         data = json.load(f)
 
     return [CaseStudyDocument(**cs) for cs in data]
+
+
+def load_bundled_case_studies() -> list[CaseStudyDocument]:
+    """Keep inherited fixtures and attributed source records in separate files."""
+    root = Path(__file__).resolve().parents[2] / "data/case_studies"
+    documents = [
+        *load_case_studies_from_json(str(root / "processed/case_studies.json")),
+        *load_case_studies_from_json(str(root / "sourced/customer_stories.json")),
+    ]
+    ids = [document.id for document in documents]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate case ID across bundled datasets")
+    return documents
 
 
 # Singleton instance

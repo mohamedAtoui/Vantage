@@ -32,11 +32,15 @@ independent hand-derived expectations, including zero-cost and never-payback cas
 
 ## Source provenance
 
-The bundled JSON contains **50 unverified seed records**. Their brand names,
+The original bundled JSON contains **50 unverified seed records**. Their brand names,
 source labels, ROI values and descriptive claims are inherited demo content,
 not authenticated publications. They have no source URLs and must not be cited
 as measured evidence. The data remains available for retrieval development;
 all such records carry `evidence_status: unverified_seed` and a local source path.
+Two separately stored OpenAI customer stories retain primary URLs, publication/access
+dates where available, attribution, and narrowly scoped reported outcomes; see
+[source notes](sources.md). Their financial quantities and success ratings are
+`null`, not zero or inferred from adoption/time savings.
 
 Retrieval preserves the original record, source metadata and lists. Selection is
 restricted to retrieved IDs. Generated strategy citations are restricted again
@@ -49,11 +53,14 @@ marking a new record verified, check the publication, URL, quantities, outcome
 period and applicability. The schema requires an HTTP(S) URL but cannot prove its
 contents. Narrative recommendations still need review even when their ID is valid.
 
-Only curator-verified records enter descriptive averages and the high/medium
-success fraction. These convenience samples are not representative industry
-success estimates; differences in ROI definitions and outcome periods limit
-comparability. With no verified records, aggregate metrics are `null` and the
-strategy must state that it has no verified case-study support.
+Descriptive averages and high/medium rating fractions use only source-backed
+records that actually supply the relevant metric. Missing quantities are excluded
+from each denominator; `metric_counts` records the separate counts for ROI, ratings,
+and timelines. Explicit zero is retained as a value. With no supplied values,
+aggregates are `null` and timeline is unreported, even when sources are linked.
+These convenience samples are not representative industry success estimates;
+source-backed means the page supports an attributed claim, not independently
+audited financial evidence. A valid citation does not establish applicability.
 
 ## Workflow limits
 

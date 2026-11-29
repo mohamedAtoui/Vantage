@@ -1,0 +1,69 @@
+[
+  {
+    "company_size": "enterprise",
+    "industry": "Finance",
+    "implementation_approach": null,
+    "timeline_months": null,
+    "team_size": null,
+    "total_investment": null,
+    "roi_achieved": null,
+    "payback_months": null,
+    "success_level": null,
+    "key_challenges": [],
+    "lessons_learned": [],
+    "source": "OpenAI customer story",
+    "evidence_status": "verified_source",
+    "source_accessed_on": "2026-11-29",
+    "source_record": "data/case_studies/sourced/customer_stories.json",
+    "id": "openai-bbva-2025",
+    "title": "BBVA: employee-assistant rollout",
+    "use_case_category": "Employee Assistance",
+    "use_case_description": "ChatGPT Enterprise adoption in bank employee workflows.",
+    "source_url": "https://openai.com/index/bbva-2025/",
+    "source_published_on": "2025-11-06",
+    "publication_year": 2025,
+    "source_attribution": "OpenAI vendor story reporting BBVA experience; not independently audited",
+    "reported_outcomes": [
+      "Reported time savings: about 3 hours per employee each week.",
+      "Reported weekly active usage: 83%.",
+      "Selected workflow tests reportedly showed up to 80%+ efficiency improvement; not a bank-wide estimate."
+    ],
+    "success_factors": [
+      "Reported practice: early security, legal, and compliance participation."
+    ],
+    "full_description": "Reported adoption and time savings. The page does not supply investment, ROI, payback, project staffing, or implementation duration."
+  },
+  {
+    "company_size": "enterprise",
+    "industry": "Finance",
+    "implementation_approach": null,
+    "timeline_months": null,
+    "team_size": null,
+    "total_investment": null,
+    "roi_achieved": null,
+    "payback_months": null,
+    "success_level": null,
+    "key_challenges": [],
+    "lessons_learned": [],
+    "source": "OpenAI customer story",
+    "evidence_status": "verified_source",
+    "source_accessed_on": "2026-11-29",
+    "source_record": "data/case_studies/sourced/customer_stories.json",
+    "id": "openai-morgan-stanley-assistant",
+    "title": "Morgan Stanley: internal knowledge assistant",
+    "use_case_category": "Information Retrieval",
+    "use_case_description": "Internal assistant and evaluation-led rollout for financial advisors.",
+    "source_url": "https://openai.com/index/morgan-stanley/",
+    "source_published_on": null,
+    "publication_year": null,
+    "source_date_note": "Publication date was not displayed on the accessed page or in its date metadata.",
+    "source_attribution": "OpenAI vendor story reporting Morgan Stanley experience; not independently audited",
+    "reported_outcomes": [
+      "Reported active Assistant usage exceeds 98% of advisor teams in wealth management."
+    ],
+    "success_factors": [
+      "Reported practice: recurring evaluations and expert review."
+    ],
+    "full_description": "Reported advisor-team adoption is not an ROI measurement. Investment, payback, staffing, and implementation duration are not supplied."
+  }
+]
